@@ -1,0 +1,6 @@
+{
+  "name": "SKT Flow",
+  "description": "Stunning immersive ambient music application with Google, Phone, and Email sign-in, Firestore-synced playlists, and offline fallback mode.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
