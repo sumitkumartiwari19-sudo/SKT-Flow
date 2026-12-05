@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 100" width="900" height="100">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00B0FF"/><stop offset="0.5" stop-color="#00E5FF"/><stop offset="1" stop-color="#FF007F"/></linearGradient></defs>
+  <rect width="900" height="100" fill="url(#g)"/>
+  <path d="M0 0 H1350 V40 Q 1237 80 1125 40 T 900 40 T 675 40 T 450 40 T 225 40 T 0 40Z" fill="#090C11" opacity="0.35"><animateTransform attributeName="transform" type="translate" values="0 0;-450 0" dur="8s" repeatCount="indefinite"/></path>
+  <text x="450" y="78" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#090C11">Made with love by Sumit Kumar Tiwari</text>
+</svg>
