@@ -1,89 +1,157 @@
-# SKT Flow — Online Music Streaming App
+<div align="center">
 
-SKT Flow is a complete, production-ready Android online music streaming application designed to stream audio directly from YouTube using the NewPipe Extractor. Inspired by premium modern streaming applications, it delivers high-quality, fast, and buffer-free audio streams inside an elegant Material 3 obsidian dark theme.
+<img src="assets/header.svg" alt="SKT Flow" width="100%"/>
 
-## ⚠️ Important License & Usage Context
-This application extracts audio streams from YouTube using an unofficial extraction library (**NewPipe Extractor**) and is intended **strictly for personal/educational use only**. 
+<img src="assets/typing.svg" alt="Features" width="700"/>
 
-Due to YouTube's Terms of Service (ToS) regarding content extraction and streaming outside of approved API channels, this app:
-- **MUST NOT** be distributed on the Google Play Store or any public app marketplace.
-- **MUST NOT** be used for any commercial or monetized purposes.
-- Is provided as-is under educational fair use guidelines.
+<br/>
 
----
+`Android` &nbsp;•&nbsp; `Kotlin` &nbsp;•&nbsp; `Jetpack Compose` &nbsp;•&nbsp; `Media3` &nbsp;•&nbsp; `Firebase`
 
-## Key Features
+<br/>
 
-1. **YouTube Audio Extraction (via NewPipe Extractor)**: 
-   - Dynamically searches and pulls audio-only stream URLs from YouTube.
-   - Automatically recovers and re-fetches streams if they expire mid-playback.
-2. **Media3 ExoPlayer Audio Engine**:
-   - Integrates background audio playback with a persistent foreground `MediaSessionService`.
-   - Offers lock screen and notification controls out of the box.
-   - Restores the last-played song and respects audio focus state changes.
-3. **Pristine Jetpack Compose UI (Material 3)**:
-   - Customized **Obsidian Cosmic Dark** design theme with high-contrast glowing elements.
-   - Persistent `MiniPlayer` anchoring above the bottom navigation tabs.
-   - Rich interactive sliders, sleep timers, and custom playback speed modifiers.
-4. **Local Room Database Cache**:
-   - Caches search histories, recently played songs, and user-defined playlists.
+### [⬇️ **DOWNLOAD APK**](https://github.com/sumitkumartiwari19-sudo/SKT-Flow/releases/latest) &nbsp;&nbsp;|&nbsp;&nbsp; [🐞 **REPORT BUG**](https://github.com/sumitkumartiwari19-sudo/SKT-Flow/issues)
+
+</div>
 
 ---
 
-## Architectural & Technical Stack
+## 🌟 About
 
-- **Architecture**: Model-View-ViewModel (MVVM) + Repository Pattern + Clean Architecture.
-- **Dependency Management**: Centralized Gradle Version Catalog (`libs.versions.toml`).
-- **Data Storage**: Jetpack Room for tabular caches/playlists; Preferences DataStore for playback parameters.
-- **Image Loading**: Coil for rapid, cached thumbnail image loading.
-- **Concurrency**: Kotlin Coroutines and Flows for non-blocking reactive data emissions.
+**SKT Flow** is a free, ad-light music streaming app for Android that brings a **YouTube Music-style experience** to your pocket — without the clutter.
+
+It is built from scratch with **Jetpack Compose**, so every screen, drag gesture and transition feels fluid. Your library follows you everywhere through **Google Sign-In and Firestore cloud sync**, lyrics scroll along with the song **word by word**, and the whole app can be restyled with **glass themes and Material You colors** to match your mood.
+
+> 🎧 *Open the app, your music is already waiting — Home loads instantly from cache.*
 
 ---
 
-## 🔒 Firebase Console Setup
+## 📱 Screenshots
 
-To connect and utilize the production-grade Firebase Authentication and Cloud Firestore features:
+<div align="center">
 
-1. **Create Firebase Project**:
-   - Visit the [Firebase Console](https://console.firebase.google.com/) and create a new project.
-   - Add an Android app with package name: `com.aistudio.sktflow.music`.
-   - Download the generated `google-services.json` and place it in the `/app/` directory of your project.
+<table>
+  <tr>
+    <td align="center"><img src="screenshots/home.png" width="210"/><br/><b>🏠 Home</b></td>
+    <td align="center"><img src="screenshots/search.png" width="210"/><br/><b>🔍 Search</b></td>
+    <td align="center"><img src="screenshots/player.png" width="210"/><br/><b>▶️ Player</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/lyric.png" width="210"/><br/><b>📝 Lyrics</b></td>
+    <td align="center"><img src="screenshots/more.png" width="210"/><br/><b>➕ More</b></td>
+    <td align="center"><img src="screenshots/setting.png" width="210"/><br/><b>⚙️ Settings</b></td>
+  </tr>
+</table>
 
-2. **Enable Authentication Providers**:
-   - Navigate to **Build > Authentication > Sign-in method** and enable:
-     - **Google**: Enable. Ensure you add your SHA-1 and SHA-256 fingerprints in the Project Settings.
-     - **Phone Number**: Enable. Configure reCAPTCHA/Play Integrity API for verification fallbacks.
-     - **Email/Password**: Enable both **Email/Password** and **Email Link (passwordless sign-in)**.
+</div>
 
-3. **Configure Deep Linking (for Passwordless Email Link)**:
-   - Configure Firebase Dynamic Links / App Links in the Firebase console.
-   - White-list the redirect URL domain in your Firebase console authentication settings.
+---
 
-4. **Enable Cloud Firestore**:
-   - Navigate to **Build > Firestore Database** and click **Create database** in Production Mode.
-   - Apply the following Firestore Security Rules to secure user-specific data reads/writes:
+## ✨ Features
 
-```javascript
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
-      
-      match /playlists/{playlistId} {
-        allow read, write: if request.auth != null && request.auth.uid == userId;
-      }
-      match /favorites/{videoId} {
-        allow read, write: if request.auth != null && request.auth.uid == userId;
-      }
-      match /history/{historyId} {
-        allow read, write: if request.auth != null && request.auth.uid == userId;
-      }
-    }
-  }
-}
+### 🎶 Listening
+| | |
+|---|---|
+| **Smart Home** | Quick Picks, Trending, Featured Playlists, New Releases and Speed Dial — cached for an instant first screen |
+| **Powerful Search** | Find songs, artists and albums with music-focused filters |
+| **Fluid Player** | Mini-to-expanded drag transition, auto-next, Up Next queue and Related tab |
+| **Offline Downloads** | Save your favourite songs and play them without internet |
+
+### 📝 Lyrics
+| | |
+|---|---|
+| **Synced Lyrics** | Line-by-line and word-by-word highlighting where available |
+| **Multi-provider lookup** | Lyrics are fetched automatically from several sources — no setup needed |
+| **Lyrics tools** | Copy, translate, transliterate and refresh right from the player |
+
+### ☁️ Your Library, Everywhere
+| | |
+|---|---|
+| **Google Sign-In** | One tap login |
+| **Cloud Sync** | Likes, playlists and recently played stay in sync across devices |
+| **Home Screen Widgets** | Light, dark and frosted widgets that follow the player in real time |
+
+### 🎨 Personalization
+| | |
+|---|---|
+| **Themes** | Light / dark with Material You dynamic colors |
+| **Glass Styles** | Switch between three glass looks from Settings |
+| **Swipe Animations** | Choose how the mini player reacts to your gestures |
+
+---
+
+## 🧱 Architecture
+
+```mermaid
+flowchart LR
+    UI["🎨 Jetpack Compose UI"] --> VM["🧠 ViewModels (MVVM)"]
+    VM --> REPO["📦 Repositories"]
+    REPO --> EXT["🌐 NewPipe Extractor"]
+    REPO --> DB["💾 Room / DataStore"]
+    REPO --> FB["☁️ Firebase Auth + Firestore"]
+    VM --> PLAYER["▶️ Media3 / ExoPlayer"]
+    PLAYER --> WID["🧩 Widgets"]
 ```
 
-5. **Enable Offline Sync**:
-   - Offline-first cache syncing is enabled automatically in the repository layers via Firestore's built-in offline cache engine.
+---
 
+## 🛠️ Tech Stack
+
+<div align="center">
+
+| Layer | Technology |
+|:---:|:---:|
+| Language | Kotlin |
+| UI | Jetpack Compose |
+| Playback | Media3 / ExoPlayer |
+| Streaming | NewPipe Extractor |
+| Backend | Firebase Auth & Firestore |
+| Local | Room · DataStore |
+| DI | Hilt |
+| Pattern | MVVM |
+
+</div>
+
+---
+
+## 🚀 Getting Started
+
+<details>
+<summary><b>📥 Install the app</b></summary>
+
+1. Open the [Releases](https://github.com/sumitkumartiwari19-sudo/SKT-Flow/releases/latest) page
+2. Download the latest `.apk`
+3. Allow *Install from unknown sources* if asked
+4. Sign in with Google and enjoy 🎶
+
+</details>
+
+<details>
+<summary><b>🏗️ Build from source</b></summary>
+
+```bash
+git clone https://github.com/sumitkumartiwari19-sudo/SKT-Flow.git
+cd SKT-Flow
+./gradlew assembleDebug
+```
+
+Add your own `google-services.json` (Firebase) before building.
+
+</details>
+
+---
+
+## 👨‍💻 Developer
+
+<div align="center">
+
+**Sumit Kumar Tiwari**
+*Android Developer · Frontend Designer · Motion Graphics Editor*
+
+[📧 Email](mailto:mr.sumitkumartiwari19@gmail.com) &nbsp;•&nbsp; [📷 Instagram](https://instagram.com/sumitkumartiwari19) &nbsp;•&nbsp; [🐙 GitHub](https://github.com/sumitkumartiwari19-sudo)
+
+⭐ **If you like this app, don't forget to star the repo!** ⭐
+
+</div>
+
+<img src="assets/footer.svg" alt="footer" width="100%"/>
